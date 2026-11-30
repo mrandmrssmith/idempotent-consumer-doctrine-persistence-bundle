@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Lowest supported versions: PHP 7.4 + Symfony 4.4
+          # Lowest supported versions: PHP 7.4 + DBAL 2.13, ORM 2.17
           - php: '7.4'
             dependencies: lowest
             phpunit-config: phpunit-8.xml.dist
@@ -30,7 +30,7 @@ jobs:
           - php: '8.1'
             dependencies: highest
             phpunit-config: phpunit-11.xml.dist
-          # PHP 8.3 + Symfony 7.4
+          # PHP 8.3 + Symfony 7.4, DBAL 4, ORM 3
           - php: '8.3'
             dependencies: highest
             phpunit-config: phpunit-11.xml.dist
