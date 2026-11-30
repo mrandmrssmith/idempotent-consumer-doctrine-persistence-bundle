@@ -2,16 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
-
-## [1.1.0] - 26/11/2026
+## [Unreleased]
 
 ### Added
-- Support for PHP 8.0–8.3 and Symfony 6.4 / 7.4.
+- Support for PHP 8.0–8.3, Symfony 6.4 / 7.4, DBAL 4 and ORM 3.
+- GitHub Actions test matrix (PHP 7.4 lowest/highest, 8.1, 8.3), with PHPStan,
+  Psalm, PHPCompatibility 7.4–8.3 and `composer audit` on PHP 8.3.
+- `make phpcompat-83-src` target.
+
 ### Fixed
+- `MessageStatusDoctrineRepositoryTest` uses a real `ClassMetadata` instead of a mock.
 
 ### Changed
-- Explicit version constraints: `php ^7.4 || ^8.0`, Symfony
-  `^3.4 || ^4.4 || ^5.4 || ^6.4 || ^7.4` (previously open-ended `>=`).
+- Explicit version constraints instead of open-ended `>=`:
+  `php ^7.4 || ^8.0`, `doctrine/dbal ^2.13 || ^3.7 || ^4.0`,
+  `doctrine/orm ^2.17 || ^3.0`, `doctrine/doctrine-bundle ^2.7`,
+  `doctrine/doctrine-migrations-bundle ^3.2`, `doctrine/migrations ^3.4`,
+  `mrandmrssmith/idempotent-consumer-bundle ^1.0 || ^2.0`.
+- Docker dev image and pre-commit hook: PHP 7.4 base image, hook runs on PHP 8.3.
 
 ### Removed
-- Dropped support for PHP 7.3
+- Support for PHP 7.2 and 7.3.
+- `roave/security-advisories` from require-dev (not installable on PHP 7.4);
+  use `composer audit` instead.
