@@ -12,7 +12,7 @@ on:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
+    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }}${{ matrix.pin-label && format(', {0}', matrix.pin-label) || '' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -35,6 +35,12 @@ jobs:
             dependencies: highest
             phpunit-config: phpunit-11.xml.dist
             static-analysis: true
+          # PHP 8.3 with ORM 2 and DBAL 2 (apps upgrading PHP before Doctrine)
+          - php: '8.3'
+            dependencies: highest
+            phpunit-config: phpunit-11.xml.dist
+            pin: 'doctrine/orm:^2.17 doctrine/dbal:^2.13'
+            pin-label: 'ORM 2, DBAL 2'
 
     steps:
       - name: Checkout code
@@ -47,6 +53,10 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: Pin dependency versions
+        if: matrix.pin
+        run: composer require --no-update --no-interaction ${{ matrix.pin }}
+
       - name: Install dependencies (highest)
         if: matrix.dependencies == 'highest'
         run: composer update --no-interaction --no-progress --prefer-dist
@@ -56,7 +66,7 @@ jobs:
         run: composer update --no-interaction --no-progress --prefer-dist --prefer-lowest --prefer-stable
 
       - name: Show resolved versions
-        run: composer show | grep -E '^(symfony/dependency-injection|phpunit/phpunit)'
+        run: composer show | grep -E '^(symfony/dependency-injection|doctrine/(dbal|orm)|phpunit/phpunit) '
 
       - name: PHPUnit
         run: vendor/bin/phpunit -c ${{ matrix.phpunit-config }}

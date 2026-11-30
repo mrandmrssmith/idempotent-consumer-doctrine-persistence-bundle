@@ -6,8 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Support for PHP 8.0–8.3, Symfony 6.4 / 7.4, DBAL 4 and ORM 3.
-- GitHub Actions test matrix (PHP 7.4 lowest/highest, 8.1, 8.3), with PHPStan,
-  Psalm, PHPCompatibility 7.4–8.3 and `composer audit` on PHP 8.3.
+- GitHub Actions test matrix (PHP 7.4 lowest/highest, 8.1, 8.3, and 8.3 pinned
+  to ORM 2 / DBAL 2), with PHPStan, Psalm, PHPCompatibility 7.4–8.3 and
+  `composer audit` on PHP 8.3.
 - `make phpcompat-83-src` target.
 
 ### Fixed
