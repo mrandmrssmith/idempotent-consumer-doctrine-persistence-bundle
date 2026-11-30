@@ -19,6 +19,9 @@ All notable changes to this project will be documented in this file.
   `doctrine/orm ^2.17 || ^3.0`, `doctrine/doctrine-bundle ^2.7`,
   `doctrine/doctrine-migrations-bundle ^3.2`, `doctrine/migrations ^3.4`,
   `mrandmrssmith/idempotent-consumer-bundle ^1.0 || ^2.0`.
+- Explicit Symfony requirements for the components the bundle uses
+  (`config`, `dependency-injection`, `http-kernel`): `^5.4 || ^6.4 || ^7.4`
+  (previously only pulled in indirectly via DoctrineBundle).
 - Docker dev image and pre-commit hook: PHP 7.4 base image, hook runs on PHP 8.3.
 
 ### Removed
