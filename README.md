@@ -21,7 +21,16 @@ composer require mrandmrssmith/idempotent-consumer-doctrine-persistence-bundle
 
 ## Usage
 1. Configure doctrine
-    - in your `doctrine.yaml` add mapping for this bundle
+    - in your `doctrine.yaml` add mapping for this bundle. XML mapping works with ORM 2 and ORM 3 (recommended):
+```yaml
+          mms_idempotent_consumer_doctrine_persistence_bundle:
+              is_bundle: false
+              type: xml
+              dir: '%kernel.project_dir%/vendor/mrandmrssmith/idempotent-consumer-doctrine-persistence-bundle/src/Resources/config/doctrine'
+              prefix: 'MrAndMrsSmith\IdempotentConsumerDoctrinePersistenceBundle\Entity'
+              alias: IdempotentConsumerDoctrinePersistenceBundle
+```
+    - annotation mapping is still supported on ORM 2 only (ORM 3 removed annotations):
 ```yaml
           mms_idempotent_consumer_doctrine_persistence_bundle:
               is_bundle: false
@@ -29,7 +38,6 @@ composer require mrandmrssmith/idempotent-consumer-doctrine-persistence-bundle
               dir: '%kernel.project_dir%/vendor/mrandmrssmith/idempotent-consumer-doctrine-persistence-bundle/src/Entity'
               prefix: 'MrAndMrsSmith\IdempotentConsumerDoctrinePersistenceBundle\Entity'
               alias: IdempotentConsumerDoctrinePersistenceBundle
-
 ```
 2. Configure your migrations in `doctrine_migrations.yaml` to `migration_paths` add:
 ```yaml

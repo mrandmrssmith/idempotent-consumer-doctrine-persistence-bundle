@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
   to ORM 2 / DBAL 2), with PHPStan, Psalm, PHPCompatibility 7.4–8.3 and
   `composer audit` on PHP 8.3.
 - `make phpcompat-83-src` target.
+- XML mapping for the `MessageStatus` entity (`src/Resources/config/doctrine`), usable with
+  ORM 2 and ORM 3. Annotation mapping is kept for ORM 2 consumers.
+- Mapping test that loads the real XML metadata (runs on ORM 2 and ORM 3).
 
 ### Fixed
 - `MessageStatusDoctrineRepositoryTest` uses a real `ClassMetadata` instead of a mock.
